@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "speechnode"
+version = "0.1.0"
+description = "Local, codebase-aware, real-time voice input — works in every browser, runs entirely on your machine."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [{ name = "CustomerNode" }]
+keywords = ["speech-to-text", "whisper", "voice", "dictation", "asr", "local", "offline"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
+
+# The core package has NO hard dependencies — it stays import-light so a host app
+# isn't forced to install the heavy ASR stack. The engine installs faster-whisper
+# into its own isolated venv on first enable (see engine.start_install()).
+dependencies = []
+
+[project.optional-dependencies]
+# Install the speech engine into the host environment instead of an owned venv.
+engine = ["faster-whisper>=1.0"]
+# The Flask integration hook (speechnode.flask.register_speechnode).
+flask = ["Flask>=2.0"]
+
+[project.urls]
+Homepage = "https://github.com/CustomerNode/SpeechNode"
+Source = "https://github.com/CustomerNode/SpeechNode"
+
+[tool.setuptools]
+packages = ["speechnode"]
+
+# Frontend assets (speechnode/web/speechnode.js + .css) ship inside the package so a
+# host can serve them straight from the installed location (see speechnode.web_dir()).
+[tool.setuptools.package-data]
+speechnode = ["web/*"]
